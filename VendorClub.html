@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vendor Club.</title>
+<meta name="claude:search" content="A purple one-page storefront selling supplier list bundles to resellers. Visitors compare bundles by category and price and read common questions.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#f5f1ff;--card:#fff;--ink:#23104a;--mute:#5d4d80;--hi:#6d28d9;--on:#fff;--soft:#ede4ff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#140a29;--card:#211340;--ink:#f3edff;--mute:#bcaee0;--hi:#a78bfa;--on:#140a29;--soft:#2e1c57}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#140a29;--card:#211340;--ink:#f3edff;--mute:#bcaee0;--hi:#a78bfa;--on:#140a29;--soft:#2e1c57}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Sora,system-ui,sans-serif}
+main{max-width:62rem;margin:auto;padding:3rem 1.25rem}
+h1{font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.05;margin:0 0 1rem}
+.lead,p{color:var(--mute);max-width:38rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin:2.5rem 0}
+article{background:var(--card);border-radius:1.25rem;padding:1rem;display:flex;flex-direction:column}
+article.all{grid-column:1/-1;border:2px solid var(--hi)}
+svg{width:100%;height:7rem;background:var(--soft);border-radius:.8rem;fill:none;stroke:var(--hi);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+h3{margin:.8rem 0 0}
+article p{margin:.2rem 0 .8rem;flex:1}
+.price{font-size:2rem;font-weight:800;margin-bottom:.6rem}
+.buy{background:var(--hi);color:var(--on);text-align:center;text-decoration:none;font-weight:600;padding:.7rem;border-radius:99px}
+details{background:var(--card);border-radius:.8rem;padding:.8rem 1rem;margin:.6rem 0}
+summary{font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<style>.bar{overflow:hidden;white-space:nowrap;background:var(--hi);color:var(--on);font-weight:600;padding:.5rem 0}.bar div{display:inline-block;animation:roll 25s linear infinite}.bar span{margin:0 1.5rem}.bar:hover div{animation-play-state:paused}@keyframes roll{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.bar{white-space:normal;text-align:center}.bar div{animation:none}.bar span.copy{display:none}}</style>
+<div class="bar"><div id="ticker"></div></div>
+<main>
+<h1>Vendor Club.</h1>
+<p class="lead">Supplier lists for resellers, sorted by what you want to sell. Grab one category or the whole set. @43zat on tiktok for any questions</p>
+<p id="sale" hidden style="background:var(--soft);color:var(--ink);font-weight:800;border-radius:.8rem;padding:.8rem 1rem"></p>
+<div class="grid" id="grid"></div>
+<h2>Reviews</h2>
+<div class="grid"><article><h3>Sample review</h3><p>A real buyer’s words will go here.</p></article><article><h3>Sample review</h3><p>A real buyer’s words will go here.</p></article><article><h3>Sample review</h3><p>A real buyer’s words will go here.</p></article></div>
+<div id="pop" role="status" hidden style="position:fixed;left:1rem;bottom:0;margin-bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--card);border:2px solid var(--hi);border-radius:.8rem;padding:.7rem 1rem;max-width:18rem"></div>
+<h2>Questions</h2>
+<details><summary>What do I get?</summary><p>A list of supplier contacts for the bundle you choose.</p></details>
+<details><summary>How do I get it?</summary><p>Buy your bundle through Payhip and download your file there.</p></details>
+<details><summary>Will I make money?</summary><p>No profit is promised. It depends on your costs, prices and sales.</p></details>
+</main>
+<footer style="border-top:2px solid var(--soft);text-align:center;padding:2rem 1.25rem 6rem;color:var(--mute)"><strong style="color:var(--ink)">Vendor Club.</strong><br>Supplier lists for resellers.<br>Contact: @43zat on tiktok <br><small>Results vary and no profit is promised.<br>© Vendor Club.</small></footer>
+<script>
+// EDIT HERE: name, price, description, art, checkout link
+const b=[
+["All vendor bundle",25,"Every list below in one purchase.",'<path d="M70 35l30-15 30 15v35l-30 15-30-15zM70 35l30 15 30-15M100 50v35"/>'],
+["Clothing bundle",8,"Tops, bottoms and everyday basics.",'<path d="M80 22l-28 14 10 20 10-4v32h56V52l10 4 10-20-28-14c-8 12-32 12-40 0z"/>'],
+["Accessory bundle",3,"Jewelry, hats, belts and sunglasses.",'<circle cx="72" cy="55" r="18"/><circle cx="128" cy="55" r="18"/><path d="M90 52q10-8 20 0M54 50l-14-8M146 50l14-8"/>'],
+["Hoodie bundle",5,"Pullover and zip hoodie suppliers.",'<path d="M80 30q20-28 40 0l22 14 8 40h-20V60v28H70V60v24H50l8-40zM80 30q20 24 40 0M85 72h30"/>'],
+["Shoe bundle",8,"Sneaker and casual shoe suppliers.",'<path d="M45 70V35l30 5q10 22 40 24l35 8q8 4 5 14H45zM45 72h110M90 52l8-8M102 60l8-8"/>'],
+["Bag bundle",6,"Backpacks, totes and crossbodies.",'<path d="M60 40h80l8 48H52zM80 52V32a20 18 0 0140 0v20"/>']];
+// Checkout links, same order as the bundles. SALE links charge 60% less.
+const FULL=["OhQrJ","Xadxy","NlsZ0","j8UJC","3RskY","Q5LKl"].map(x=>"https://payhip.com/b/"+x),SALE=["td2jJ","S6UEN","0v1gZ","qWgEK","7YGvf","wXD0k"].map(x=>x&&"https://payhip.com/b/"+x);
+let end=0;
+try{end=+localStorage.getItem("saleEnd");if(!end){end=Date.now()+45*60000;localStorage.setItem("saleEnd",end)}}catch(e){end=0}
+let on;
+function render(){on=Date.now()<end;grid.innerHTML=b.map(([n,p,d,a],i)=>{const link=(on?SALE:FULL)[i];return `<article class="${i?"":"all"}"><svg viewBox="0 0 200 100" aria-hidden="true">${a}</svg><h3>${n}</h3><p>${d}</p><div class="price">${on?`<s style="font-size:1.1rem;opacity:.6">$${p}</s> $${(p*.4).toFixed(2)}`:"$"+p}</div><a class="buy" ${link?`href="${link}" target="_blank" rel="noopener"`:""}>${link?"Buy bundle":"Checkout coming soon"}</a></article>`}).join("")}
+function tick(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));sale.hidden=!s;sale.textContent="New visitor deal: 60% off for "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(on&&!s)render()}
+render();tick();setInterval(tick,1000);
+// Keep the first two only if true. Fill in [#] with real figures or delete those lines.
+const msgs=["All suppliers personally verified","Private suppliers not found anywhere else","Sample: 37 sold in the last hour","Sample: rated 9.5/10 by 3700+ resellers"];
+const set=c=>msgs.map(m=>`<span class="${c}">${m}</span>`).join("");
+ticker.innerHTML=set("")+set("copy");
+// Demo popups. Set to false before launch.
+const DEMO=true;
+function show(){const n=b[Math.floor(Math.random()*b.length)][0];pop.textContent="John F purchased the "+n.toLowerCase();pop.hidden=false;setTimeout(()=>{pop.hidden=true;setTimeout(show,25000+Math.random()*30000)},4000)}
+if(DEMO)setTimeout(show,10000);
+</script>
+</body>
+</html>
